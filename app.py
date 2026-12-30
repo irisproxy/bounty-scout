@@ -33,7 +33,7 @@ def score(b):
     Hard gates first: fee, eligibility. Then EV ranking."""
     if b.get("skip"):
      return dict(ev=0.0, verdict="SKIP", why=b["skip"])
- if b["fee"] and b["fee"] > 0:
+    if b["fee"] and b["fee"] > 0:
         return dict(ev=0.0, verdict="SKIP — entry fee", why=f"fee ${b['fee']}")
     if not b["eligible"]:
         return dict(ev=0.0, verdict="SKIP — not eligible", why=b["region"])
