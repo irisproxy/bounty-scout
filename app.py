@@ -11,11 +11,11 @@ BOUNTIES = [
  dict(source="Superteam Earn", title="AI in Action: share your workflows", prize=750, places=3,
       entrants=15, fee=0, region="Ukraine only", eligible=False, deadline="2026-12-31",
       url="https://superteam.fun/earn/listing/ai-in-action-share-your-workflows-strategies-and-setups"),
- dict(source="Superteam Earn", title="TokenPocket Holiday Creator Challenge", prize=1500, places=30,
+ dict(source="Superteam Earn", title="TokenPocket Holiday Creator Challenge", prize=1000, places=30,
       entrants=780, fee=0, region="Global", eligible=True, deadline="2027-01-04",
       url="https://superteam.fun/earn/listing/tokenpocket-holiday-creator-challenge"),
  dict(source="Superteam Earn", title="Create & Earn with Transit", prize=1000, places=3,
-      entrants=1584, fee=0, region="Global", eligible=True, deadline="2026-12-28",
+      entrants=1584, fee=0, region="Global", eligible=True, deadline="2026-12-28", skip="gate deadline passed",
       url="https://superteam.fun/earn/listing/create-and-earn-with-transit-share-your-trading-experience"),
  dict(source="make.fun", title="One-line excuse (typical mini)", prize=2, places=10,
       entrants=4264, fee=0, region="Global", eligible=True, deadline="daily",
@@ -24,14 +24,16 @@ BOUNTIES = [
       entrants=330, fee=0, region="Global", eligible=True, deadline="daily",
       url="https://make.fun"),
  dict(source="make.fun", title="Sharpe-ratio climb (metric-scored)", prize=250, places=50,
-      entrants=16, fee=0, region="Global", eligible=True, deadline="2026-12-31",
+      entrants=16, fee=0, region="Global", eligible=True, deadline="2026-12-31", skip="holdout failed",
       url="https://make.fun/bounty/desk-sharpe-climb-20261224"),
 ]
 
 def score(b):
     """Expected value if skill were average: prize share x win probability.
     Hard gates first: fee, eligibility. Then EV ranking."""
-    if b["fee"] and b["fee"] > 0:
+    if b.get("skip"):
+     return dict(ev=0.0, verdict="SKIP", why=b["skip"])
+ if b["fee"] and b["fee"] > 0:
         return dict(ev=0.0, verdict="SKIP — entry fee", why=f"fee ${b['fee']}")
     if not b["eligible"]:
         return dict(ev=0.0, verdict="SKIP — not eligible", why=b["region"])
